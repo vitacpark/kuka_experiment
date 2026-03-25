@@ -1,8 +1,9 @@
 import os
 import collections
+from collections.abc import Mapping
 import pickle
 
-class Config(collections.Mapping):
+class Config(Mapping):
 
 	def __init__(self, model_class, savepath, verbose=True, **kwargs):
 		self.model_class = model_class

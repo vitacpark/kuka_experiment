@@ -20,6 +20,7 @@ import cProfile
 import pstats
 
 from collections import defaultdict, deque, namedtuple
+from collections.abc import MutableSet
 from itertools import product, combinations, count, cycle, islice
 from multiprocessing import TimeoutError
 from contextlib import contextmanager
@@ -318,7 +319,7 @@ def safe_sample(collection, k=1):
         return collection
     return random.sample(collection, k)
 
-class OrderedSet(collections.OrderedDict, collections.MutableSet):
+class OrderedSet(collections.OrderedDict, MutableSet):
     # TODO: https://stackoverflow.com/questions/1653970/does-python-have-an-ordered-set
     def __init__(self, seq=()): # known special case of set.__init__
         #super(OrderedSet, self).__init__()

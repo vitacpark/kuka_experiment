@@ -364,7 +364,6 @@ parser.add_argument('--diffusion_step', type=int, default=100)
 args = parser.parse_args()
 
 os.environ["CUDA_VISIBLE_DEVICES"] = str(args.gpuid)
-
 #### dataset
 H = 128
 dataset = KukaDataset(H)
